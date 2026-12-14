@@ -372,3 +372,39 @@ html.is-docked .dock { transform: translate(-50%, 0); opacity: 1; visibility: vi
 .topbar .hero-nav a[aria-current="page"] { text-decoration-color: var(--p-ink); }
 @media (max-width: 860px) { .topbar .hero-nav { display: none; } .dock { padding-left: 18px; } }
 @media (prefers-reduced-motion: reduce) { .dock { transform: translate(-50%, 0); } html:not(.is-docked) .dock { opacity: 0; } }
+
+/* ═════════ mobile: bottom glass nav, hero reordered so the picker sits under the plushie ═════════ */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, summary { touch-action: manipulation; }
+@media (max-width: 860px) {
+  .mnav, .dock .mnav, .topbar .mnav { display: none !important; }
+  .topbar .hero-nav { display: none; }
+  .dock { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; width: calc(100% - 24px); max-width: 460px; padding: 6px;
+    transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: none; }
+  html.is-docked .dock { transform: translate(-50%, 0); }
+  .dock .logo { display: none; }
+  .dock .hero-nav { display: flex; flex: 1; justify-content: space-between; gap: 2px; }
+  .dock .hero-nav a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 6px; border-radius: 999px; font-size: .78rem; font-weight: 600; text-decoration: none; }
+  .dock .hero-nav a.ext { display: none; }
+  .dock .hero-nav a[aria-current="page"] { background: var(--p-ink); color: var(--paper); }
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .story-pin { padding-top: 24px; }
+
+  /* hero: logo, headline, plushie, picker, then the sentence and button */
+  .hero { display: flex; flex-direction: column; text-align: center; padding-bottom: 16px; }
+  .hero-main, .hero-content { display: contents; }
+  .hero-top { order: 0; justify-content: center; padding-top: 18px; }
+  .hero-headline { order: 1; font-size: clamp(2.1rem, 10vw, 2.6rem); margin: 14px 0 0; }
+  .stage { order: 2; width: min(66vw, 300px); margin: 6px auto 0; }
+  .hero-thumbs { order: 3; align-items: center; margin-top: 8px; }
+  .hero-sub { order: 4; margin: 18px auto 18px; max-width: 34ch; }
+  .hero-cta { order: 5; align-self: center; }
+  .hero-bottom { order: 6; padding-top: 22px; }
+  .philosophy { max-width: none; }
+}
+@media (max-width: 860px) {
+  .demo-banner { height: auto; min-height: 34px; padding: 6px 14px; font-size: .66rem; line-height: 1.35; text-align: center; }
+  .story-pin { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .dock { background: color-mix(in srgb, var(--paper) 80%, transparent); }
+}
+@media (max-width: 860px) { .demo-banner { display: block; } .demo-banner strong { margin-right: 6px; } }
