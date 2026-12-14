@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EDE4">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script src="js/hero.js" defer></script><script src="js/site.js" defer></script>
+<script src="js/hero.js" defer></script><script src="js/finder.js" defer></script><script src="js/site.js" defer></script>
 </head>
 <body>
 <div class="demo-banner"><strong>Concept Demo</strong> Website concept for Plush Planet. Content is illustrative.</div>
@@ -51,7 +51,35 @@
 
   <p class="sr-only" id="live" aria-live="polite"></p>
 </section>
-<main><section class="section"><div class="wrap"><div class="section-head"><h2>The whole shelf</h2><a class="link-arrow" href="shop.html">view the shop &rarr;</a></div><div class="pgrid"><a class="pcard" id="gojo" href="shop.html#gojo"><div class="pcard-img"><img src="img/card-gojo.webp" alt="Gojo plushie" loading="lazy"></div><span class="pcard-name">Gojo</span></a><a class="pcard" id="kitty" href="shop.html#kitty"><div class="pcard-img"><img src="img/card-kitty.webp" alt="Hello Kitty plushie" loading="lazy"></div><span class="pcard-name">Hello Kitty</span></a><a class="pcard" id="stitch" href="shop.html#stitch"><div class="pcard-img"><img src="img/card-stitch.webp" alt="Stitch plushie" loading="lazy"></div><span class="pcard-name">Stitch</span></a><a class="pcard" id="cow" href="shop.html#cow"><div class="pcard-img"><img src="img/card-cow.webp" alt="Cow plushie" loading="lazy"></div><span class="pcard-name">Cow</span></a><a class="pcard" id="chick" href="shop.html#chick"><div class="pcard-img"><img src="img/card-chick.webp" alt="Chick plushie" loading="lazy"></div><span class="pcard-name">Chick</span></a><a class="pcard" id="avocado" href="shop.html#avocado"><div class="pcard-img"><img src="img/card-avocado.webp" alt="Avocado plushie" loading="lazy"></div><span class="pcard-name">Avocado</span></a><a class="pcard" id="bunny" href="shop.html#bunny"><div class="pcard-img"><img src="img/card-bunny.webp" alt="Bunny plushie" loading="lazy"></div><span class="pcard-name">Bunny</span></a><a class="pcard" id="alien" href="shop.html#alien"><div class="pcard-img"><img src="img/card-alien.webp" alt="Alien plushie" loading="lazy"></div><span class="pcard-name">Alien</span></a></div></div></section><section class="section" style="padding-top:0"><div class="wrap split">
+<main><section class="section"><div class="wrap"><div class="section-head"><h2>The whole shelf</h2><a class="link-arrow" href="shop.html">view the shop &rarr;</a></div><div class="pgrid"><a class="pcard" id="gojo" href="shop.html#gojo"><div class="pcard-img"><img src="img/card-gojo.webp" alt="Gojo plushie" loading="lazy"></div><span class="pcard-name">Gojo</span></a><a class="pcard" id="kitty" href="shop.html#kitty"><div class="pcard-img"><img src="img/card-kitty.webp" alt="Hello Kitty plushie" loading="lazy"></div><span class="pcard-name">Hello Kitty</span></a><a class="pcard" id="stitch" href="shop.html#stitch"><div class="pcard-img"><img src="img/card-stitch.webp" alt="Stitch plushie" loading="lazy"></div><span class="pcard-name">Stitch</span></a><a class="pcard" id="cow" href="shop.html#cow"><div class="pcard-img"><img src="img/card-cow.webp" alt="Cow plushie" loading="lazy"></div><span class="pcard-name">Cow</span></a><a class="pcard" id="chick" href="shop.html#chick"><div class="pcard-img"><img src="img/card-chick.webp" alt="Chick plushie" loading="lazy"></div><span class="pcard-name">Chick</span></a><a class="pcard" id="avocado" href="shop.html#avocado"><div class="pcard-img"><img src="img/card-avocado.webp" alt="Avocado plushie" loading="lazy"></div><span class="pcard-name">Avocado</span></a><a class="pcard" id="bunny" href="shop.html#bunny"><div class="pcard-img"><img src="img/card-bunny.webp" alt="Bunny plushie" loading="lazy"></div><span class="pcard-name">Bunny</span></a><a class="pcard" id="alien" href="shop.html#alien"><div class="pcard-img"><img src="img/card-alien.webp" alt="Alien plushie" loading="lazy"></div><span class="pcard-name">Alien</span></a></div></div></section><section class="section finder" id="finder" data-theme="cow" aria-labelledby="finder-h">
+<div class="wrap finder-grid">
+<h2 id="finder-h" class="finder-head">Find your plushie.</h2>
+<form class="finder-qs" onsubmit="return false">
+<fieldset class="q"><legend>Who is it for?</legend><div class="chips"><label class="chip"><input type="radio" name="who" value="me" checked><span>Me</span></label><label class="chip"><input type="radio" name="who" value="friend"><span>A friend</span></label><label class="chip"><input type="radio" name="who" value="partner"><span>My partner</span></label><label class="chip"><input type="radio" name="who" value="little"><span>A little one</span></label></div></fieldset>
+<fieldset class="q"><legend>What is the vibe?</legend><div class="chips"><label class="chip"><input type="radio" name="vibe" value="calm" checked><span>Soft and calm</span></label><label class="chip"><input type="radio" name="vibe" value="playful"><span>Sunny and silly</span></label><label class="chip"><input type="radio" name="vibe" value="iconic"><span>Iconic characters</span></label></div></fieldset>
+</form>
+<div class="finder-result" aria-live="polite">
+<div class="finder-stage"><img id="f-img" src="img/big-cow.webp" alt="Cow plushie"></div>
+<div class="finder-copy"><h3 id="f-name">Cow</h3><p id="f-line">The calm one. Round, soft and ready for the longest hug.</p><a class="finder-link" id="f-link" href="shop.html#cow">See Cow in the shop <i style="font-style:normal">&rarr;</i></a></div>
+</div>
+</div>
+</section><section class="section"><div class="wrap split split--flip">
+<div class="px"><img class="px-left" src="img/avocado-set.webp" alt="Three avocado plushies in small, medium and large sizes on a white shelf" loading="lazy"></div>
+<div>
+<h2>Pick your size.</h2>
+<p class="lead">Some plushies come in more than one size, like these avocados. Ask us what is in stock and we will tell you which fits your arms.</p>
+<!-- assumed: size names only. Real measurements to be added by the shop -->
+<ul class="occ"><li><b>Small</b><span>Fits in a bag</span></li><li><b>Medium</b><span>A proper armful</span></li><li><b>Large</b><span>The big hug</span></li></ul>
+<span class="note" style="margin-top:0">Placeholder: sizes in cm to be added</span>
+</div></div></section><section class="section" style="padding-top:0"><div class="wrap split">
+<div class="px px--wide"><img src="img/holiday-shelf.webp" alt="Polar bear, penguin and reindeer plushies in red Santa hats on a white shelf" loading="lazy"></div>
+<div>
+<h2>Gifts that hug back.</h2>
+<!-- assumed offer: help choosing a gift over message -->
+<p class="lead">Not sure what to get? Tell us who it is for and we will help you choose.</p>
+<ul class="occ"><li><b>Birthdays</b><span>A friend for every age</span></li><li><b>Anniversaries</b><span>Something soft to keep</span></li><li><b>Graduation</b><span>A friend for the next chapter</span></li><li><b>Just because</b><span>No reason needed</span></li><li><b>Sorry</b><span>Says it better than words</span></li></ul>
+<a class="btn" href="https://www.tiktok.com/@plushplanet_zm" target="_blank" rel="noopener">Ask us for a pick <i style="font-style:normal">&rarr;</i></a>
+</div></div></section><section class="section" style="padding-top:0"><div class="wrap split split--flip">
 <div class="px"><img src="img/gift-bunny.webp" alt="Grey bunny plushie sitting in an open cardboard box" loading="lazy"></div>
 <div>
 <h2>From our shelf to your door.</h2>
@@ -59,6 +87,11 @@
 <!-- assumed ordering steps: confirm with the shop -->
 <ol class="steps"><li>Pick your plushie.</li><li>Message us on TikTok.</li><li>We bring it to you in Lusaka.</li></ol>
 <a class="btn" href="https://www.tiktok.com/@plushplanet_zm" target="_blank" rel="noopener">Message us on TikTok <i style="font-style:normal">&rarr;</i></a>
+</div></div></section><section class="section" style="padding-top:0"><div class="wrap"><div class="facts">
+<div class="fact"><h3>Delivery in Lusaka</h3><p>We bring it to you. <span class="tbc">areas and times to confirm</span></p></div>
+<div class="fact"><h3>Order by message</h3><p>Send us a message on TikTok at @plushplanet_zm.</p></div>
+<div class="fact"><h3>Payment</h3><p>Ways to pay will be listed here. <span class="tbc">to confirm</span></p></div>
+<div class="fact"><h3>New arrivals</h3><p>Follow us on TikTok to see new friends first.</p></div>
 </div></div></section></main>
 <footer class="foot">
 <div class="wrap foot-top"><div><h2>Come say hi.</h2><p>See the plushies in action on TikTok.</p></div>
