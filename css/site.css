@@ -235,7 +235,7 @@ html.is-docked .dock { transform: none; visibility: visible; transition-delay: 0
 .story { position: relative; color: var(--ink); background: radial-gradient(55% 70% at 50% 58%, var(--glow), transparent 72%), var(--hero-bg);
   transition: --hero-bg 420ms ease, --ink 420ms ease, --accent 420ms ease, --on-accent 420ms ease, --glow 420ms ease; }
 .story-track { position: relative; height: calc(var(--n) * 100svh); }
-.story-pin { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 1.3fr) 150px; align-items: center; gap: 24px; padding: 0 var(--pad); overflow: hidden; }
+.story-pin { touch-action: pan-x pan-y; position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 1.3fr) 150px; align-items: center; gap: 24px; padding: 0 var(--pad); overflow: hidden; }
 .story-step { position: absolute; left: 0; right: 0; top: calc(var(--i) * 100svh); height: 100svh; pointer-events: none; }
 .story-copy { display: grid; }
 .chapter { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 150ms ease, transform 150ms ease; }
@@ -247,7 +247,7 @@ html.is-docked .dock { transform: none; visibility: visible; transition-delay: 0
 .story-stage { position: relative; justify-self: center; height: min(74svh, 700px); aspect-ratio: 1 / 1; max-width: 100%; }
 .story-stage::after { content: ""; position: absolute; z-index: -1; left: 14%; right: 14%; bottom: -1.5%; height: 5%; background: radial-gradient(ellipse at center, var(--shadow), transparent 70%); }
 .story-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 22px 26px var(--shadow)); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
-.story-stage.is-out img { opacity: 0; transform: translateY(10px) scale(.97); transition-duration: 140ms; }
+.story-stage.is-out img { opacity: 0; transform: translate(calc(var(--ox, 0) * 1px), calc(var(--oy, 10) * 1px)) scale(.97); transition-duration: 140ms; }
 .story-index { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .story-index .label { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--ink-soft); margin-bottom: 8px; }
 .story-index button { font-size: .9rem; font-weight: 500; color: var(--ink-soft); padding: 8px 2px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: color 160ms ease, text-decoration-color 160ms ease; }
@@ -355,3 +355,20 @@ html.is-docked .dock { transform: none; visibility: visible; transition-delay: 0
   .story-pin { padding-top: 64px; align-content: center; }
   .story-stage { height: min(42svh, 360px); }
 }
+
+/* floating glass pill nav: shown after the page scrolls a little */
+.dock { left: 50%; right: auto; top: 14px; width: min(calc(100% - 2 * var(--pad)), 780px); padding: 8px 12px 8px 24px; border: 1px solid rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.35); border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 52%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow: 0 12px 32px rgba(26,22,18,.14), inset 0 1px 0 rgba(255,255,255,.7);
+  transform: translate(-50%, -160%); opacity: 0; visibility: hidden; transition: transform 360ms var(--ease-out), opacity 240ms ease, visibility 0s linear 360ms; }
+html.is-docked .dock { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+.dock .logo { font-size: 1.35rem; }
+.dock .logo small { display: none; }
+.dock .hero-nav { gap: clamp(12px, 1.8vw, 24px); }
+.dock .mnav summary { padding: 8px 10px; }
+.dock .mnav div { top: calc(100% + 14px); }
+.topbar { display: flex; align-items: center; justify-content: space-between; max-width: var(--wrap); margin: 0 auto; padding: clamp(16px, 3vh, 28px) var(--pad); }
+.topbar .logo { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+.topbar .hero-nav a[aria-current="page"] { text-decoration-color: var(--p-ink); }
+@media (max-width: 860px) { .topbar .hero-nav { display: none; } .dock { padding-left: 18px; } }
+@media (prefers-reduced-motion: reduce) { .dock { transform: translate(-50%, 0); } html:not(.is-docked) .dock { opacity: 0; } }
